@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Mi Amor 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&family=Comfortaa:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rosa-bebe: #FFD1DC;
+            --rosa-algodon: #FFB7CE;
+            --lila-suave: #E0BBE4;
+            --mint: #BFFCC6;
+            --blanco-crema: #FFF9E3;
+            --amarillo-claro: #FFFFD1;
+            --rosa-fuerte: #FF69B4;
+            --lila-fuerte: #DA70D6;
+            --celeste: #B0E0E6;
+            --durazno: #FDBCB4;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Fredoka', 'Comfortaa', 'Poppins', cursive, sans-serif;
+            background: linear-gradient(-45deg, var(--rosa-bebe), var(--lila-suave), var(--mint), var(--blanco-crema), var(--amarillo-claro), var(--durazno));
+            background-size: 600% 600%;
+            animation: gradient-shift 20s ease infinite;
+            color: #333;
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><path fill="%23FF69B4" d="M16 28c-6.627 0-12-5.373-12-12S9.373 4 16 4s12 5.373 12 12-5.373 12-12 12zm0-22c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10z"/><path fill="%23FF69B4" d="M16 10c-1.104 0-2-0.896-2-2s0.896-2 2-2 2 0.896 2 2-0.896 2-2 2z"/></svg>') 12 12, auto;
+        }
+
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* GLASSMORPHISM */
+        .glass {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+        }
+
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.35);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 12px 40px 0 rgba(255, 105, 180, 0.2);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 105, 180, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(224, 187, 228, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(191, 252, 198, 0.1) 0%, transparent 60%);
+            pointer-events: none;
+            animation: pulse-bg 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse-bg {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fade-in-bounce 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--rosa-fuerte), var(--lila-fuerte), var(--rosa-fuerte));
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-text 3s ease infinite, glow-pulse 2s ease-in-out infinite;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes gradient-text {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.6)); }
+            50% { filter: drop-shadow(0 0 25px rgba(218, 112, 214, 1)); }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+            color: var(--lila-fuerte);
+            margin-bottom: 2rem;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            animation: slide-in-down 1s ease-out 0.2s backwards;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            margin: 2rem 0;
+            border-radius: 50%;
+            box-shadow: 0 30px 80px rgba(255, 105, 180, 0.4);
+            animation: float-bounce 3.5s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+            border: 12px solid var(--rosa-algodon);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent 50%);
+            pointer-events: none;
+        }
+
+        @keyframes float-bounce {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            25% { transform: translateY(-30px) rotate(3deg) scale(1.02); }
+            50% { transform: translateY(-15px) rotate(-2deg) scale(1); }
+            75% { transform: translateY(-25px) rotate(2deg) scale(1.01); }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: slide-in-up 1s ease-out 0.4s backwards;
+        }
+
+        .hero-button {
+            padding: 1.2rem 2.8rem;
+            font-size: 1.15rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--rosa-fuerte), var(--lila-fuerte));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.5);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .hero-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: translate(-50%, -50%);
+            transition: width 0.7s, height 0.7s;
+        }
+
+        .hero-button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .hero-button:hover {
+            transform: scale(1.15) translateY(-8px) rotate(2deg);
+            box-shadow: 0 25px 60px rgba(255, 105, 180, 0.8);
+        }
+
+        .hero-button:active {
+            transform: scale(0.95);
+        }
+
+        .hero-button.secondary {
+            background: linear-gradient(135deg, var(--mint), var(--celeste));
+            box-shadow: 0 15px 40px rgba(191, 252, 198, 0.5);
+        }
+
+        .hero-button.secondary:hover {
+            box-shadow: 0 25px 60px rgba(191, 252, 198, 0.8);
+        }
+
+        @keyframes fade-in-bounce {
+            0% { opacity: 0; transform: translateY(50px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes slide-in-down {
+            0% { opacity: 0; transform: translateY(-40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slide-in-up {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SECCIÓN DE POEMAS */
+        .poemas-section {
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .poemas-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(255, 217, 220, 0.3) 0%, rgba(224, 187, 228, 0.3) 100%);
+            pointer-events: none;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            color: var(--lila-fuerte);
+            margin-bottom: 3.5rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 2;
+            animation: slide-in-down 1s ease-out;
+            letter-spacing: 2px;
+        }
+
+        .section-title::after {
+            content: '💕';
+            display: block;
+            font-size: 2.5rem;
+            margin-top: 0.8rem;
+            animation: bounce-emoji 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+        }
+
+        @keyframes bounce-emoji {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.1); }
+        }
+
+        .poemas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .poema-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 209, 220, 0.6) 100%);
+            padding: 2.5rem;
+            border-radius: 35px;
+            border: 3px solid var(--rosa-algodon);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.25);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fade-in-bounce 0.9s ease-out;
+            backdrop-filter: blur(5px);
+        }
+
+        .poema-card::before {
+            content: '✨';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.5;
+            animation: sparkle-float 3.5s ease-in-out infinite;
+        }
+
+        @keyframes sparkle-float {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.5; }
+            50% { transform: translateY(-15px) rotate(180deg) scale(1.2); opacity: 1; }
+        }
+
+        .poema-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 105, 180, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .poema-card:hover::after {
+            opacity: 1;
+        }
+
+        .poema-card:hover {
+            transform: translateY(-20px) scale(1.08) rotate(2deg);
+            box-shadow: 0 30px 70px rgba(255, 105, 180, 0.5);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 209, 220, 0.8) 100%);
+        }
+
+        .poema-text {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: #333;
+            font-weight: 400;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .poema-icon {
+            font-size: 3rem;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+            animation: rotate-icon 4s linear infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes rotate-icon {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(10deg) scale(1.1); }
+            50% { transform: rotate(0deg) scale(1); }
+            75% { transform: rotate(-10deg) scale(1.1); }
+        }
+
+        /* GALERÍA DE IMÁGENES */
+        .galeria-section {
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .galeria-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(191, 252, 198, 0.2) 0%, rgba(255, 217, 220, 0.2) 100%);
+            pointer-events: none;
+        }
+
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .galeria-item {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--rosa-algodon), var(--lila-suave));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            animation: fade-in-bounce 1s ease-out;
+            border: 4px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .galeria-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.4), transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .galeria-item:hover {
+            transform: scale(1.15) rotate(-3deg) translateY(-15px);
+            box-shadow: 0 30px 80px rgba(255, 105, 180, 0.6);
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: relative;
+            z-index: 0;
+        }
+
+        .galeria-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 105, 180, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: 2;
+            font-size: 2.5rem;
+        }
+
+        .galeria-item:hover .galeria-overlay {
+            opacity: 1;
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            animation: fade-in 0.4s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, var(--blanco-crema), var(--rosa-bebe));
+            margin: 5% auto;
+            padding: 2.5rem;
+            border: 4px solid var(--rosa-algodon);
+            border-radius: 35px;
+            width: 90%;
+            max-width: 550px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            animation: slide-in-down 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.4), transparent 60%);
+            pointer-events: none;
+        }
+
+        .modal-image {
+            width: 100%;
+            font-size: 6rem;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255, 209, 220, 0.5), rgba(224, 187, 228, 0.5));
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .modal-text {
+            font-size: 1.2rem;
+            color: #333;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 500;
+            line-height: 1.8;
+        }
+
+        .close-modal {
+            color: var(--rosa-fuerte);
+            float: right;
+            font-size: 2.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .close-modal:hover {
+            transform: scale(1.4) rotate(90deg);
+            color: var(--lila-fuerte);
+        }
+
+        /* CARTA DE AMOR */
+        .carta-section {
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .carta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(224, 187, 228, 0.3) 0%, rgba(191, 252, 198, 0.3) 100%);
+            pointer-events: none;
+        }
+
+        .carta-container {
+            max-width: 700px;
+            margin: 0 auto;
+            perspective: 1200px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .carta-sobre {
+            background: linear-gradient(135deg, var(--rosa-algodon), var(--rosa-bebe));
+            padding: 3.5rem;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(255, 105, 180, 0.4);
+            cursor: pointer;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            border: 4px solid var(--rosa-fuerte);
+            animation: float-bounce 3.5s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        .carta-sobre::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent 50%);
+            pointer-events: none;
+        }
+
+        .carta-sobre:hover {
+            transform: rotateY(8deg) rotateX(-5deg) scale(1.08);
+            box-shadow: 0 40px 100px rgba(255, 105, 180, 0.6);
+        }
+
+        .carta-sello {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            font-size: 3.5rem;
+            animation: rotate-icon 2.5s linear infinite;
+            z-index: 1;
+        }
+
+        .carta-titulo {
+            font-size: 2rem;
+            color: var(--rosa-fuerte);
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 1px;
+        }
+
+        .carta-texto {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: #333;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            font-weight: 400;
+        }
+
+        .carta-abierta {
+            display: none;
+            animation: slide-in-down 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .carta-abierta.show {
+            display: block;
+        }
+
+        /* SECCIÓN DE RECUERDOS */
+        .recuerdos-section {
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recuerdos-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(255, 217, 220, 0.3) 0%, rgba(191, 252, 198, 0.2) 100%);
+            pointer-events: none;
+        }
+
+        .timeline {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--rosa-fuerte), var(--lila-fuerte), var(--mint));
+            border-radius: 3px;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+        }
+
+        .timeline-item {
+            margin-bottom: 2.5rem;
+            position: relative;
+            animation: fade-in-bounce 1s ease-out;
+        }
+
+        .timeline-item:nth-child(odd) {
+            text-align: right;
+            padding-right: 55%;
+        }
+
+        .timeline-item:nth-child(even) {
+            text-align: left;
+            padding-left: 55%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--rosa-fuerte), var(--lila-fuerte));
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 10px var(--blanco-crema), 0 0 0 15px var(--rosa-algodon), 0 0 30px rgba(255, 105, 180, 0.5);
+            animation: pulse-dot 2.5s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 0 10px var(--blanco-crema), 0 0 0 15px var(--rosa-algodon), 0 0 30px rgba(255, 105, 180, 0.5); }
+            50% { transform: translateX(-50%) scale(1.3); box-shadow: 0 0 0 10px var(--blanco-crema), 0 0 0 15px var(--rosa-algodon), 0 0 50px rgba(255, 105, 180, 0.8); }
+        }
+
+        .timeline-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 209, 220, 0.7));
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.25);
+            border: 3px solid var(--rosa-algodon);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.3), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .timeline-content:hover::before {
+            opacity: 1;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.08);
+            box-shadow: 0 25px 60px rgba(255, 105, 180, 0.5);
+        }
+
+        .timeline-fecha {
+            font-weight: 700;
+            color: var(--rosa-fuerte);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-texto {
+            color: #333;
+            font-size: 1rem;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* REPRODUCTOR DE MÚSICA */
+        .music-player {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            background: linear-gradient(135deg, var(--rosa-algodon), var(--lila-suave));
+            padding: 1.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.4);
+            z-index: 999;
+            animation: slide-in-left 0.6s ease-out;
+            border: 3px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes slide-in-left {
+            0% { opacity: 0; transform: translateX(-100px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        .music-button {
+            background: rgba(255, 255, 255, 0.4);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .music-button:hover {
+            background: rgba(255, 255, 255, 0.7);
+            transform: scale(1.2) rotate(10deg);
+        }
+
+        .music-button:active {
+            transform: scale(0.95);
+        }
+
+        .visualizer {
+            display: flex;
+            gap: 0.3rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+
+        .bar {
+            width: 3px;
+            height: 20px;
+            background: linear-gradient(180deg, var(--rosa-fuerte), var(--lila-fuerte));
+            border-radius: 2px;
+            animation: bar-animate 0.6s ease-in-out infinite;
+        }
+
+        .bar:nth-child(1) { animation-delay: 0s; }
+        .bar:nth-child(2) { animation-delay: 0.1s; }
+        .bar:nth-child(3) { animation-delay: 0.2s; }
+        .bar:nth-child(4) { animation-delay: 0.3s; }
+        .bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes bar-animate {
+            0%, 100% { height: 10px; }
+            50% { height: 25px; }
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--rosa-algodon), var(--lila-suave));
+            color: white;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.2), transparent 70%);
+            pointer-events: none;
+        }
+
+        .footer-text {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 1px;
+        }
+
+        .footer-button {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: 2px solid white;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+            letter-spacing: 1px;
+        }
+
+        .footer-button:hover {
+            background: rgba(255, 255, 255, 0.7);
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* PARTÍCULAS FLOTANTES */
+        .heart-float {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.5rem;
+            animation: float-up 4s ease-in forwards;
+            z-index: 1;
+            filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.5));
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0) translateX(0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-120vh) translateX(150px) rotate(360deg) scale(0.5);
+            }
+        }
+
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.2rem;
+            animation: sparkle-float-up 3s ease-in forwards;
+            z-index: 1;
+            filter: drop-shadow(0 0 8px rgba(218, 112, 214, 0.6));
+        }
+
+        @keyframes sparkle-float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-120vh) scale(0) rotate(360deg);
+            }
+        }
+
+        /* CONFETI */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            animation: confetti-fall 4s ease-in forwards;
+            z-index: 1;
+            filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.4));
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(120vh) rotate(720deg) scale(0);
+            }
+        }
+
+        /* SCROLL TO TOP */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--rosa-fuerte), var(--lila-fuerte));
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.5);
+            transition: all 0.3s ease;
+            z-index: 998;
+        }
+
+        .scroll-to-top.show {
+            display: flex;
+        }
+
+        .scroll-to-top:hover {
+            transform: scale(1.25) translateY(-8px);
+            box-shadow: 0 25px 60px rgba(255, 105, 180, 0.8);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                text-align: left;
+                padding-left: 70px;
+                padding-right: 0;
+            }
+
+            .timeline-dot {
+                left: 0;
+            }
+
+            .poemas-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .galeria-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 25% auto;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-button {
+                width: 100%;
+            }
+
+            .music-player {
+                left: 1rem;
+                bottom: 1rem;
+            }
+
+            .scroll-to-top {
+                right: 1rem;
+                bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Para mi amor 💕</h1>
+            <p class="hero-subtitle">Mi persona favorita en todo el universo ✨</p>
+            <div class="hero-image">
+                👨‍❤️‍👩
+            </div>
+            <div class="hero-buttons">
+                <button class="hero-button" onclick="scrollToSection('poemas')">Entra a mi corazón 💕</button>
+                <button class="hero-button secondary" onclick="scrollToSection('galeria')">Ver la Galería ✨</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE POEMAS -->
+    <section class="poemas-section" id="poemas">
+        <h2 class="section-title">Mis Poemas para Ti</h2>
+        <div class="poemas-grid">
+            <div class="poema-card">
+                <div class="poema-icon">💗</div>
+                <p class="poema-text">
+                    "En tu sonrisa encontré mi lugar favorito, y en tus abrazos el refugio más bonito. Eres mi sol en días nublados y mi estrella en cielos estrellados."
+                </p>
+            </div>
+            <div class="poema-card">
+                <div class="poema-icon">🍓</div>
+                <p class="poema-text">
+                    "Si el amor fuera un dulce, tú serías el más miel, con sabor a fresa y un toque de pastel. Gracias por endulzar mi vida cada día."
+                </p>
+            </div>
+            <div class="poema-card">
+                <div class="poema-icon">🐱</div>
+                <p class="poema-text">
+                    "Eres como un gatito suave y juguetón, que con un solo ronroneo me robó el corazón. Te quiero hasta la luna y de regreso en un cohete de purpurina."
+                </p>
+            </div>
+            <div class="poema-card">
+                <div class="poema-icon">⭐</div>
+                <p class="poema-text">
+                    "Tus ojos brillan más que las estrellas del cielo, y estar a tu lado es mi único anhelo. Eres mi persona favorita en todo el universo kawaii."
+                </p>
+            </div>
+            <div class="poema-card">
+                <div class="poema-icon">☁️</div>
+                <p class="poema-text">
+                    "Como una nube que flota en el cielo azul, así de ligero es mi amor por ti, lleno de luz. Juntos por siempre, entre algodones y corazones."
+                </p>
+            </div>
+            <div class="poema-card">
+                <div class="poema-icon">🌸</div>
+                <p class="poema-text">
+                    "Cada pétalo de flor que cae es un beso mío volando hacia ti. En cada latido de mi corazón, llevas tu nombre escrito en purpurina."
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA DE IMÁGENES -->
+    <section class="galeria-section" id="galeria">
+        <h2 class="section-title">Galería de Amor</h2>
+        <div class="galeria-grid">
+            <div class="galeria-item" onclick="openModal(this)">
+                <span>👨‍❤️‍👩</span>
+                <div class="galeria-overlay">💕</div>
+            </div>
+            <div class="galeria-item" onclick="openModal(this)">
+                <span>🐱‍🐉</span>
+                <div class="galeria-overlay">💕</div>
+            </div>
+            <div class="galeria-item" onclick="openModal(this)">
+                <span>🐰</span>
+                <div class="galeria-overlay">💕</div>
+            </div>
+            <div class="galeria-item" onclick="openModal(this)">
+                <span>🧸</span>
+                <div class="galeria-overlay">💕</div>
+            </div>
+            <div class="galeria-item" onclick="openModal(this)">
+                <span>🌹</span>
+                <div class="galeria-overlay">💕</div>
+            </div>
+            <div class="galeria-item" onclick="openModal(this)">
+                <span>🍰</span>
+                <div class="galeria-overlay">💕</div>
+            </div>
+            <div class="galeria-item" onclick="openModal(this)">
+                <span>🦋</span>
+                <div class="galeria-overlay">💕</div>
+            </div>
+            <div class="galeria-item" onclick="openModal(this)">
+                <span>🌺</span>
+                <div class="galeria-overlay">💕</div>
+            </div>
+            <div class="galeria-item" onclick="openModal(this)">
+                <span>💎</span>
+                <div class="galeria-overlay">💕</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-image" id="modalImage">👨‍❤️‍👩</div>
+            <p class="modal-text" id="modalText">Te amo con todo mi corazón ✨💕</p>
+        </div>
+    </div>
+
+    <!-- CARTA DE AMOR -->
+    <section class="carta-section" id="carta">
+        <h2 class="section-title">Mi Carta de Amor</h2>
+        <div class="carta-container">
+            <div class="carta-sobre" onclick="toggleCarta()">
+                <div class="carta-sello">💌</div>
+                <div class="carta-titulo">Abre mi corazón 💕</div>
+                <p class="carta-texto">Haz clic para leer mi carta especial...</p>
+            </div>
+            <div class="carta-abierta" id="cartaAbierta">
+                <div class="carta-sobre" style="cursor: auto;">
+                    <div class="carta-titulo">Mi Amor Especial 💖</div>
+                    <p class="carta-texto">
+                        Quería escribirte estas palabras especiales para decirte lo mucho que significas para mí. 
+                        Cada día contigo es como vivir en un mundo de colores pastel y brillos infinitos.
+                        <br><br>
+                        Tu sonrisa ilumina mis días más oscuros, y tu presencia hace que todo sea mejor. 
+                        Eres mi persona favorita, mi confidente, mi amor verdadero.
+                        <br><br>
+                        Gracias por ser tan increíble, tan dulce, tan tú. Te amo con toda mi alma kawaii.
+                        <br><br>
+                        Cada momento contigo es un regalo, cada palabra tuya es música para mis oídos, 
+                        y cada abrazo tuyo es mi lugar seguro en este mundo.
+                        <br><br>
+                        Por siempre tuyo, con amor infinito ✨💕🌸
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE RECUERDOS -->
+    <section class="recuerdos-section" id="recuerdos">
+        <h2 class="section-title">Nuestros Momentos Especiales</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-fecha">El Día que nos Conocimos 💕</div>
+                    <p class="timeline-texto">Fue el mejor día de mi vida cuando nuestros caminos se cruzaron. Desde ese momento, todo cambió para bien y mi mundo se llenó de color.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-fecha">Nuestro Primer Abrazo 🤗</div>
+                    <p class="timeline-texto">Sentí como si el tiempo se detuviera. Tu abrazo es mi lugar favorito en todo el mundo, donde me siento seguro y amado.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-fecha">Aventuras Juntos 🌈</div>
+                    <p class="timeline-texto">Cada momento contigo es una aventura mágica llena de risas, amor y momentos inolvidables que guardaré en mi corazón por siempre.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-fecha">Para Siempre 💍</div>
+                    <p class="timeline-texto">Te prometo amarte cada día más, cuidarte y estar a tu lado en cada momento de nuestras vidas, en las buenas y en las malas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REPRODUCTOR DE MÚSICA 
+    <div class="music-player">
+        <button class="music-button" onclick="toggleMusic()">🎵</button>
+        <div class="visualizer" id="visualizer" style="display: none;">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </div>-->
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p class="footer-text">Hecho con mucho amor 💖✨🌸</p>
+        <button class="footer-button" onclick="scrollToTop()">Volver al Inicio ⬆️</button>
+    </footer>
+
+    <!-- BOTÓN SCROLL TO TOP -->
+    <button class="scroll-to-top" id="scrollToTop" onclick="scrollToTop()">⬆️</button>
+
+    <script>
+        // CONFETI AL CARGAR
+        function createConfetti() {
+            const confettiTypes = ['💕', '✨', '🌸', '💖', '⭐', '🎀', '💗', '🌹', '🦋'];
+            for (let i = 0; i < 60; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = confettiTypes[Math.floor(Math.random() * confettiTypes.length)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-20px';
+                confetti.style.fontSize = (Math.random() * 25 + 12) + 'px';
+                confetti.style.animationDuration = (Math.random() * 2.5 + 3) + 's';
+                confetti.style.animationDelay = Math.random() * 0.8 + 's';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 6000);
+            }
+        }
+
+        // CORAZONES FLOTANTES
+        function createFloatingHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-float';
+                heart.textContent = '💕';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = window.innerHeight + 'px';
+                heart.style.animationDuration = (Math.random() * 2.5 + 3) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 6000);
+            }, 800);
+        }
+
+        // BRILLITOS
+        function createSparkles() {
+            setInterval(() => {
+                if (Math.random() > 0.6) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.textContent = '✨';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 4000);
+                }
+            }, 1200);
+        }
+
+        // MODAL
+        function openModal(element) {
+            const emoji = element.querySelector('span').textContent;
+            const messages = [
+                'Te amo con todo mi corazón kawaii ✨💕',
+                'Eres mi persona favorita 💖',
+                'Juntos por siempre 🌸',
+                'Mi amor infinito para ti 💕',
+                'Eres más dulce que cualquier pastel 🍰',
+                'Mi corazón es tuyo 💗',
+                'Te quiero muchísimo 🌈',
+                'Eres mi magia kawaii ✨',
+                'Contigo todo es posible 🌟',
+                'Mi amor crece cada día 💕'
+            ];
+            document.getElementById('modalImage').textContent = emoji;
+            document.getElementById('modalText').textContent = messages[Math.floor(Math.random() * messages.length)];
+            document.getElementById('imageModal').style.display = 'block';
+            createConfetti();
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // CARTA
+        function toggleCarta() {
+            const carta = document.getElementById('cartaAbierta');
+            carta.classList.toggle('show');
+            if (carta.classList.contains('show')) {
+                createConfetti();
+            }
+        }
+
+        // SCROLL
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.addEventListener('scroll', () => {
+            const button = document.getElementById('scrollToTop');
+            if (window.scrollY > 300) {
+                button.classList.add('show');
+            } else {
+                button.classList.remove('show');
+            }
+        });
+
+        // MÚSICA
+        let isPlaying = false;
+        function toggleMusic() {
+            const visualizer = document.getElementById('visualizer');
+            if (!isPlaying) {
+                visualizer.style.display = 'flex';
+                isPlaying = true;
+            } else {
+                visualizer.style.display = 'none';
+                isPlaying = false;
+            }
+        }
+
+        // INICIALIZACIÓN
+        window.addEventListener('load', () => {
+            createConfetti();
+            createFloatingHearts();
+            createSparkles();
+        });
+
+        // CLICK EN BOTONES PARA CONFETI
+        document.querySelectorAll('.hero-button, .footer-button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                if (e.target.textContent.includes('corazón') || e.target.textContent.includes('Galería')) {
+                    createConfetti();
+                }
+            });
+        });
+
+        // ANIMACIÓN DE ENTRADA ESCALONADA
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fade-in-bounce 0.8s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.poema-card, .galeria-item, .timeline-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
